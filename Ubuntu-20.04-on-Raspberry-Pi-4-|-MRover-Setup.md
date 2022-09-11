@@ -1,3 +1,5 @@
+# CURRENTLY DOES NOT WORK WITH MOTEUS LIBRARIES
+
 # Requirements
 Raspberry Pi 4 Model B (2G+ RAM) \
 64-bit Ubuntu Server 20.04.5 LTS image (Available through Raspberry Pi Imager or on the Ubuntu page)
