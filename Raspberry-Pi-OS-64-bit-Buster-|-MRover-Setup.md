@@ -29,7 +29,7 @@ The OS image should come with python3. Make sure it is python >= 3.7 with `pytho
 Follow the tutorial for installing ros-noetic and setting up the mrover-ros repo on Ubuntu 20.04 located [here](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS). Since Ubuntu and Buster are both debian based - this is ok.
 ## Important
 (For Raspberry Pi's with 2G or less of RAM) Do not run just `catkin build`. The default build command will attempt to use all processor cores on the Raspberry Pi to speed up building. At least for the mrover package this could cause the Pi to run out of memory. Instead run `catkin build -j 1`. The `-j` options specifies the maximum amount of jobs to start - essentially it limits the amount of cores the build process can use. Keep in mind when building on Pi's with more memory. You can also keep track of memory usage on the Pi by opening another terminal and using the command `top`.\
-### Update: The packages being built on the RPi should not be too intense anymore. Building with more than one core could be an option if build time is too long.
+#### Update: The packages being built on the RPi should not be too intense anymore. Building with more than one core could be an option if build time is too long.
 
 ## Flags
 Flags can be added to the build process by invoking the `--cmake-args` argument. \
