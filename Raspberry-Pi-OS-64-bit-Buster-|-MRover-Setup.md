@@ -3,7 +3,10 @@ Raspberry Pi 4 Model B (2GB+ is recommended)\
 Micro SD Card (32GB+ recommended)\
 Computer with SD card slot\
 Micro SD card adapter (To SD card or usb)\
-Flashing tool like [Raspberry Pi Imager](https://www.raspberrypi.com/software/) or [Balena Etcher](https://www.balena.io/etcher/) 
+Flashing tool like [Raspberry Pi Imager](https://www.raspberrypi.com/software/) or [Balena Etcher](https://www.balena.io/etcher/)\
+Monitor with HDMI (And a micro-HDMI to HDMI cable)\
+Keyboard\
+Mouse
 
 # Start
 Be wary using the RPi imager. 64-bit buster is NOT the default buster image on the Raspberry Pi Imager. \
@@ -19,11 +22,15 @@ You can configure WiFi and SSH settings as part of the flashing process. Click t
 You can edit the network settings to set up internet in 3 ways.
 1. If using the Raspberry Pi Imager, edit the wireless LAN settings. (Bottom right gear icon). This will only work for networkds/SSID's that have passwords. Michigan WiFi will not work (MWireless or Eduroam).
 2. After flashing the SD card, edit the `network-config` file. 
-3. Once on the PI edit the netplan file with `sudo nano /etc/netplan/50-cloud-init.yaml`. Add SSID and password. For networks without passwords, add the network as so `"network":{}`, without the password field below. After changing the netplan file, run `sudo netplan apply` to apply changes and connect. After setup, wifi should connect automatically.
+3. Once on the Pi edit the netplan file with `sudo nano /etc/netplan/50-cloud-init.yaml`. Add SSID and password. For networks without passwords, add the network as so `"network":{}`, without the password field below. After changing the netplan file, run `sudo netplan apply` to apply changes and connect. After setup, wifi should connect automatically.
 4. Use an ethernet cable.
 
+# SSH
+If you are on a private LAN or hotspot, you should be able to SSH into the Pi given that you enabled it when flashing. To find the IP address of the Pi, you can either type `ifconfig` into the console and look for the wlan0 ipv4 or hover your mouse over the WiFi symbol in the top right of the desktop. You can run `ping <ip>` to see if your host device can see the Pi on the network. SSH from the host by running `ssh pi@<ip>` for example `ssh pi@10.0.0.1`. The default username is `pi` and the default password is `rasbperry`. These can be set during the flashing process.
+
 # Packages
-The OS image should come with python3. Make sure it is python >= 3.7 with `python3 --version`.
+The OS image should come with python3. Make sure it is python >= 3.7 with `python3 --version`. If not, install with `sudo apt install python3.7`.
+Make sure you have the latest pip version too, pip >= 22. Check with `python3 -m pip --version`. If not, upgrade with `python3 -m pip install --upgrade pip`.
 
 # Ros-noetic and catkin
 Follow the tutorial for installing ros-noetic and setting up the mrover-ros repo on Ubuntu 20.04 located [here](https://github.com/umrover/mrover-ros/wiki/2.-Install-ROS). Since Ubuntu and Buster are both debian based - this is ok.
